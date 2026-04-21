@@ -149,7 +149,7 @@ opaque validSimpleChars : String :=
       if str.isEmpty then "||"
       else
         let fstChar := String.Pos.Raw.get str 0
-        if (fstChar ≥ '0' && fstChar ≤ '9') || str.any (λ c => !(validSimpleChars.contains c))
+        if (fstChar ≥ '0' && fstChar ≤ '9') || str.any (fun (c : Char) => !(validSimpleChars.contains c))
         then s!"|{str}|" -- create quoted smt symbol
         else str
 

@@ -149,7 +149,7 @@ def optimizeStrTake (f : Expr) (args: Array Expr) : TranslateEnvT Expr := do
    -/
    cstStrTake? (op1 : Expr) (op2 : Expr) : TranslateEnvT (Option Expr) :=
     match op1, isNatValue? op2 with
-    | Expr.lit (Literal.strVal s), some n => mkStrLitExpr (s.take n)
+    | Expr.lit (Literal.strVal s), some n => mkStrLitExpr (s.take n).toString
     | _, _ => return none
 
 

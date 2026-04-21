@@ -48,7 +48,7 @@ def MatchInfo.getFirstDiscrPos (info : MatchInfo) : Nat :=
   info.numParams + 1
 
 @[always_inline, inline]
-def MatchInfo.getDiscrRange (info : MatchInfo) : Std.Range :=
+def MatchInfo.getDiscrRange (info : MatchInfo) : Std.Legacy.Range :=
   [info.getFirstDiscrPos : info.getFirstDiscrPos + info.numDiscrs]
 
 @[always_inline, inline]
